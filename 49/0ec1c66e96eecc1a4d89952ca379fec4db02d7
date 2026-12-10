@@ -1,0 +1,112 @@
+.agents/skills/gpt-taste/SKILL.md
+  h_8dfeaef981cbe6 1-76
+.agents/skills/gpt-taste/agents/openai.yaml
+  h_8dfeaef981cbe6 1-2
+.env.example
+  h_8dfeaef981cbe6 1-41
+.gitignore
+  h_8dfeaef981cbe6 1-41
+AGENTS.md
+  h_8dfeaef981cbe6 1-17
+README.md
+  h_8dfeaef981cbe6 1-66
+components.json
+  h_8dfeaef981cbe6 1-25
+eslint.config.mjs
+  h_8dfeaef981cbe6 1-18
+next.config.ts
+  h_8dfeaef981cbe6 1-17
+package-lock.json
+  h_8dfeaef981cbe6 1-11648
+package.json
+  h_8dfeaef981cbe6 1-51
+prisma/schema.prisma
+  h_8dfeaef981cbe6 1-107
+public/file.svg
+  h_8dfeaef981cbe6 1
+public/globe.svg
+  h_8dfeaef981cbe6 1
+public/next.svg
+  h_8dfeaef981cbe6 1
+public/vercel.svg
+  h_8dfeaef981cbe6 1
+public/window.svg
+  h_8dfeaef981cbe6 1
+skills-lock.json
+  h_8dfeaef981cbe6 1-12
+src/app/api/agent/route.ts
+  h_8dfeaef981cbe6 1-52
+src/app/api/quote/route.ts
+  h_8dfeaef981cbe6 1-14
+src/app/api/wallet/route.ts
+  h_8dfeaef981cbe6 1-20
+src/app/dashboard/page.tsx
+  h_8dfeaef981cbe6 1-312
+src/app/globals.css
+  h_8dfeaef981cbe6 1-133
+src/app/layout.tsx
+  h_8dfeaef981cbe6 1-39
+src/app/page.tsx
+  h_8dfeaef981cbe6 1-16
+src/app/sign-in/[[...sign-in]]/page.tsx
+  h_8dfeaef981cbe6 1-12
+src/app/sign-up/[[...sign-up]]/page.tsx
+  h_8dfeaef981cbe6 1-12
+src/components/custom/blocks/AiChatWorkspace.tsx
+  h_8dfeaef981cbe6 1-4502
+src/components/custom/blocks/AnimatedNumberBlock.tsx
+  h_8dfeaef981cbe6 1-161
+src/components/custom/blocks/CardBlock.tsx
+  h_8dfeaef981cbe6 1-413
+src/components/custom/blocks/LoaderBlock.tsx
+  h_8dfeaef981cbe6 1-391
+src/components/custom/blocks/ProductCardBlock.tsx
+  h_8dfeaef981cbe6 1-352
+src/components/custom/blocks/glass-panel-context.ts
+  h_8dfeaef981cbe6 1-15
+src/components/custom/blocks/gsap-motion.ts
+  h_8dfeaef981cbe6 1-26
+src/components/custom/blocks/in-view.ts
+  h_8dfeaef981cbe6 1-33
+src/components/custom/blocks/loader-theme.ts
+  h_8dfeaef981cbe6 1-25
+src/components/custom/blocks/motion-curves.ts
+  h_8dfeaef981cbe6 1-250
+src/components/custom/ui/animated-icons.tsx
+  h_8dfeaef981cbe6 1-1425
+src/components/landing.tsx
+  h_8dfeaef981cbe6 1-389
+src/components/ui/button.tsx
+  h_8dfeaef981cbe6 1-57
+src/lib/agent-tools.ts
+  h_8dfeaef981cbe6 1-136
+src/lib/animate.ts
+  h_8dfeaef981cbe6 1-397
+src/lib/db.ts
+  h_8dfeaef981cbe6 1-11
+src/lib/passkey-wallet.ts
+  h_8dfeaef981cbe6 1-85
+src/lib/reflector.ts
+  h_8dfeaef981cbe6 1-160
+src/lib/stellar.ts
+  h_8dfeaef981cbe6 1-147
+src/lib/trustless.ts
+  h_8dfeaef981cbe6 1-148
+src/lib/utils.ts
+  h_8dfeaef981cbe6 1
+src/middleware.ts
+  h_8dfeaef981cbe6 1-18
+tsconfig.json
+  h_8dfeaef981cbe6 1-34
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "490ec1c66e96eecc1a4d89952ca379fec4db02d7",
+  "prompts": {},
+  "humans": {
+    "h_8dfeaef981cbe6": {
+      "author": "pritamscodee <codewithpritam29@gmail.com>"
+    }
+  }
+}
