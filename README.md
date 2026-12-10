@@ -75,8 +75,14 @@ prisma/schema.prisma        Database schema
 
 - [BridgeBot pitch deck (Gamma)](https://gamma.app/docs/BridgeBot-CrossBorder-Payments-on-Stellar-p6prhzc4tdiqv71)
 
+#CI/CD
+
+<img width="1913" height="892" alt="image" src="https://github.com/user-attachments/assets/a8e58cc3-e44e-437a-a21a-06bcdd44c530" />
+
 ## Notes
 demo on youtube : https://youtu.be/GY8CS-1Aqc4
 - The agent prepares unsigned transactions. It does not sign or submit payments for you.
 - The app is configured for Stellar testnet by default.
 - Escrow and oracle calls depend on the corresponding env/config values being set.
+
+
