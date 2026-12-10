@@ -71,6 +71,10 @@ src/lib/passkey-wallet.ts   Passkey smart-wallet wiring
 prisma/schema.prisma        Database schema
 ```
 
+## Deck
+
+- [BridgeBot pitch deck (Gamma)](https://gamma.app/docs/BridgeBot-CrossBorder-Payments-on-Stellar-p6prhzc4tdiqv71)
+
 ## Notes
 demo on youtube : https://youtu.be/GY8CS-1Aqc4
 - The agent prepares unsigned transactions. It does not sign or submit payments for you.
