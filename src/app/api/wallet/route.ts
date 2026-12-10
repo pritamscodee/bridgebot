@@ -14,7 +14,8 @@ export async function GET(req: Request) {
   try {
     const summary = await getAccountSummary(address);
     return NextResponse.json(summary);
-  } catch (e: any) {
-    return NextResponse.json({ error: e?.message || "Failed to load wallet" }, { status: 500 });
+  } catch (e: unknown) {
+    const message = e instanceof Error ? e.message : "Failed to load wallet";
+    return NextResponse.json({ error: message }, { status: 500 });
   }
 }

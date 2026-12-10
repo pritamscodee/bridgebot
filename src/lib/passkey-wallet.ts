@@ -23,6 +23,23 @@ export type PasskeyWalletState = {
   credentialId?: string;
 };
 
+type PasskeyKitLike = {
+  contractId?: string;
+  connectWallet: () => Promise<{ contractId?: string; keyId?: string } | void>;
+  sign: (xdr: string) => Promise<{ toXDR?: () => string } | string>;
+};
+
+type PasskeyKitConstructor = new (config: {
+  rpcUrl: string;
+  networkPassphrase: string;
+  walletWasmHash: string;
+}) => PasskeyKitLike;
+
+type PasskeyKitModule = {
+  PasskeyKit?: PasskeyKitConstructor;
+  default?: PasskeyKitConstructor;
+};
+
 export function getPasskeyKitConfig() {
   return {
     rpcUrl: process.env.NEXT_PUBLIC_STELLAR_RPC_URL || "https://soroban-testnet.stellar.org",
@@ -32,6 +49,17 @@ export function getPasskeyKitConfig() {
     launchtubeUrl: process.env.NEXT_PUBLIC_LAUNCHTUBE_URL || "",
     launchtubeJwt: process.env.NEXT_PUBLIC_LAUNCHTUBE_JWT || "",
   };
+}
+
+async function loadPasskeyKit(config: ReturnType<typeof getPasskeyKitConfig>) {
+  const mod = (await import("passkey-kit")) as unknown as PasskeyKitModule;
+  const PasskeyKit = mod.PasskeyKit || mod.default;
+  if (!PasskeyKit) throw new Error("PasskeyKit export not found");
+  return new PasskeyKit({
+    rpcUrl: config.rpcUrl,
+    networkPassphrase: config.networkPassphrase,
+    walletWasmHash: config.walletWasmHash,
+  });
 }
 
 /**
@@ -48,15 +76,7 @@ export async function connectPasskeyWallet(): Promise<PasskeyWalletState> {
   }
 
   // Dynamic import avoids SSR issues.
-  const mod: any = await import("passkey-kit");
-  const PasskeyKit = mod.PasskeyKit || mod.default;
-  if (!PasskeyKit) throw new Error("PasskeyKit export not found");
-
-  const kit = new PasskeyKit({
-    rpcUrl: config.rpcUrl,
-    networkPassphrase: config.networkPassphrase,
-    walletWasmHash: config.walletWasmHash,
-  });
+  const kit = await loadPasskeyKit(config);
 
   // connectWallet() triggers WebAuthn; createWallet() registers a new one.
   const result = await kit.connectWallet();
@@ -72,14 +92,9 @@ export async function signWithPasskeyWallet(xdr: string): Promise<string> {
   const config = getPasskeyKitConfig();
   if (!config.walletWasmHash) throw new Error("NEXT_PUBLIC_WALLET_WASM_HASH not configured");
 
-  const mod: any = await import("passkey-kit");
-  const PasskeyKit = mod.PasskeyKit || mod.default;
-  const kit = new PasskeyKit({
-    rpcUrl: config.rpcUrl,
-    networkPassphrase: config.networkPassphrase,
-    walletWasmHash: config.walletWasmHash,
-  });
+  const kit = await loadPasskeyKit(config);
   await kit.connectWallet();
   const signed = await kit.sign(xdr);
-  return signed?.toXDR?.() || signed;
+  if (typeof signed === "string") return signed;
+  return signed?.toXDR?.() || xdr;
 }

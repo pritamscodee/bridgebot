@@ -2,7 +2,7 @@
 
 import { cn } from "@/lib/utils";
 import gsap from "gsap";
-import React, { useEffect, useLayoutEffect, useRef } from "react";
+import React, { useEffect, useLayoutEffect, useRef, useState } from "react";
 import { prefersReducedMotion } from "./gsap-motion";
 import { useInView } from "./in-view";
 
@@ -107,8 +107,9 @@ export function AnimatedNumber({
   const formatRef = useRef(format);
   formatRef.current = format;
   const previous = useRef(value);
-  const dir: 1 | -1 = value >= previous.current ? 1 : -1;
+  const [dir, setDir] = useState<1 | -1>(1);
   useEffect(() => {
+    setDir(value >= previous.current ? 1 : -1);
     previous.current = value;
   }, [value]);
 

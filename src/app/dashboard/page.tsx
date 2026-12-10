@@ -66,7 +66,14 @@ export default function DashboardPage() {
   const { messages, sendMessage, status, error, stop, setMessages } = useChat({ transport });
   const isBusy = status === "submitted" || status === "streaming";
 
-  useEffect(() => { const saved = localStorage.getItem("bridgebot_wallet"); if (saved) { setWalletAddress(saved); setWalletInput(saved); } }, []);
+  useEffect(() => {
+    const saved = localStorage.getItem("bridgebot_wallet");
+    if (saved) {
+      // eslint-disable-next-line react-hooks/set-state-in-effect -- hydrate saved wallet after mount
+      setWalletAddress(saved);
+      setWalletInput(saved);
+    }
+  }, []);
   useEffect(() => { endRef.current?.scrollIntoView({ behavior: "smooth" }); }, [messages, status]);
 
   async function loadWallet(address: string) {
@@ -77,10 +84,17 @@ export default function DashboardPage() {
       const data = await res.json();
       if (!res.ok) throw new Error(data.error || "Failed to load wallet");
       setSummary(data);
-    } catch (e: any) { setWalletError(e.message); setSummary(null); }
+    } catch (e: unknown) {
+      setWalletError(e instanceof Error ? e.message : "Failed to load wallet");
+      setSummary(null);
+    }
     finally { setLoadingWallet(false); }
   }
-  useEffect(() => { if (walletAddress) loadWallet(walletAddress); }, [walletAddress]);
+  useEffect(() => {
+    if (!walletAddress) return;
+    // eslint-disable-next-line react-hooks/set-state-in-effect -- fetch wallet summary when address changes
+    void loadWallet(walletAddress);
+  }, [walletAddress]);
 
   function connectWallet() {
     const addr = walletInput.trim(); if (!addr) return;
@@ -248,7 +262,7 @@ export default function DashboardPage() {
                             {m.parts.map((part, i) => {
                               if (part.type === "text") return <MD key={i} text={part.text} />;
                               if (part.type.startsWith("tool-")) {
-                                const p: any = part;
+                                const p = part as { toolName?: string; state?: string; output?: unknown };
                                 const name = (p.toolName || part.type.replace("tool-", "")).replaceAll("_", " ");
                                 const done = p.state === "output-available";
                                 return (
@@ -258,7 +272,7 @@ export default function DashboardPage() {
                                       <span className="capitalize">{name}</span>
                                       <span className="ml-auto rounded-full bg-[#ece7db] px-2 py-0.5 text-[10px] uppercase tracking-[0.12em] text-[#6a6f63]">{done ? "done" : "running"}</span>
                                     </div>
-                                    {p.output && <pre className="max-h-72 overflow-auto whitespace-pre-wrap break-words px-4 py-3 font-mono text-[11px] leading-6 text-[#5a5e55]">{JSON.stringify(p.output, null, 2)}</pre>}
+                                    {p.output != null ? <pre className="max-h-72 overflow-auto whitespace-pre-wrap break-words px-4 py-3 font-mono text-[11px] leading-6 text-[#5a5e55]">{JSON.stringify(p.output, null, 2)}</pre> : null}
                                   </div>
                                 );
                               }

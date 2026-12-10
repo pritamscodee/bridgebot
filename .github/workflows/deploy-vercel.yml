@@ -1,8 +1,6 @@
 name: Deploy (Vercel)
 
 on:
-  push:
-    branches: [master, main]
   workflow_dispatch:
 
 jobs:
@@ -10,9 +8,8 @@ jobs:
     name: Deploy to Vercel
     runs-on: ubuntu-latest
     timeout-minutes: 20
-    # Configure these repo secrets before enabling:
+    # Configure these repo secrets before running:
     # VERCEL_TOKEN, VERCEL_ORG_ID, VERCEL_PROJECT_ID
-    if: ${{ secrets.VERCEL_TOKEN != '' }}
 
     steps:
       - name: Checkout

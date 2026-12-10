@@ -22,11 +22,18 @@ export type WalletBalance = {
   issuer?: string;
 };
 
+type HorizonBalanceLine = {
+  asset_type: string;
+  balance: string;
+  asset_code?: string;
+  asset_issuer?: string;
+};
+
 export async function getAccountBalances(address: string): Promise<WalletBalance[]> {
   const account = await horizon.loadAccount(address);
-  return account.balances.map((b: any) => {
+  return (account.balances as HorizonBalanceLine[]).map((b) => {
     if (b.asset_type === "native") return { asset: "XLM", balance: b.balance };
-    return { asset: b.asset_code, balance: b.balance, issuer: b.asset_issuer };
+    return { asset: b.asset_code || "UNKNOWN", balance: b.balance, issuer: b.asset_issuer };
   });
 }
 
@@ -42,8 +49,9 @@ export async function getAccountSummary(address: string) {
       balances,
       subentryCount: account.subentry_count,
     };
-  } catch (err: any) {
-    if (err?.response?.status === 404) {
+  } catch (err: unknown) {
+    const status = (err as { response?: { status?: number } })?.response?.status;
+    if (status === 404) {
       return { address, exists: false, balances: [], sequence: "0", subentryCount: 0 };
     }
     throw err;
@@ -52,7 +60,6 @@ export async function getAccountSummary(address: string) {
 
 export function isValidStellarAddress(address: string) {
   try {
-    StellarSdk.StrKey.isValidEd25519PublicKey(address) || StellarSdk.StrKey.isValidContract(address);
     return (
       StellarSdk.StrKey.isValidEd25519PublicKey(address) ||
       StellarSdk.StrKey.isValidContract(address)

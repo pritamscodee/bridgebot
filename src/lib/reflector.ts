@@ -121,12 +121,13 @@ export async function getReflectorQuote(params: {
 function parseReflectorRetval(retval: StellarSdk.xdr.ScVal): number | null {
   try {
     // Common shapes: { price: i128, timestamp } map/struct, or a plain integer.
-    const native: any = StellarSdk.scValToNative(retval);
+    const native: unknown = StellarSdk.scValToNative(retval);
     if (typeof native === "number") return native;
     if (typeof native === "bigint") return Number(native) / 1e7;
     if (native && typeof native === "object") {
       // possible keys: price, rate, value
-      const raw = native.price ?? native.rate ?? native.value ?? native.last ?? null;
+      const obj = native as Record<string, unknown>;
+      const raw = obj.price ?? obj.rate ?? obj.value ?? obj.last ?? null;
       if (raw == null) return null;
       const n = typeof raw === "bigint" ? Number(raw) : Number(raw);
       // Reflector prices are often fixed-point (scaled). Heuristic: if huge, scale down.

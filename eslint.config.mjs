@@ -12,6 +12,8 @@ const eslintConfig = defineConfig([
     "out/**",
     "build/**",
     "next-env.d.ts",
+    // Avara UI blocks installed via shadcn registry (generated/vendor).
+    "src/components/custom/blocks/**",
   ]),
 ]);
 

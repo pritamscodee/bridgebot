@@ -44,14 +44,15 @@ function headers() {
 async function twFetch<T>(path: string, init?: RequestInit): Promise<T> {
   const res = await fetch(`${BASE_URL}${path}`, {
     ...init,
-    headers: { ...headers(), ...(init?.headers as any) },
+    headers: { ...headers(), ...(init?.headers as Record<string, string> | undefined) },
     cache: "no-store",
   });
   const text = await res.text();
-  let data: any = null;
+  let data: unknown = null;
   try { data = text ? JSON.parse(text) : null; } catch { data = { raw: text }; }
   if (!res.ok) {
-    const msg = data?.message || data?.error || `Trustless Work API error ${res.status}`;
+    const err = data as { message?: string; error?: string } | null;
+    const msg = err?.message || err?.error || `Trustless Work API error ${res.status}`;
     throw new Error(msg);
   }
   return data as T;
@@ -138,7 +139,7 @@ export async function releaseMilestone(payload: {
 
 export async function getEscrow(params: { contractId: string; type?: EscrowType }) {
   const type = params.type || "single-release";
-  return twFetch<any>(`/escrow/${type}/get-escrow?contractId=${encodeURIComponent(params.contractId)}&signer=`, {
+  return twFetch<unknown>(`/escrow/${type}/get-escrow?contractId=${encodeURIComponent(params.contractId)}&signer=`, {
     method: "GET",
   }).catch(() => null);
 }
