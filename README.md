@@ -1,10 +1,16 @@
 # BridgeBot
 
+
+<img width="1772" height="910" alt="bridgebot1" src="https://github.com/user-attachments/assets/efef873a-d35d-420a-b2d5-e49f97c6c0bb" />
+<img width="1582" height="876" alt="bridgebot2" src="https://github.com/user-attachments/assets/9e993680-cfa4-477b-89c0-5b1be21179e5" />
+
+
+
 BridgeBot is a Stellar testnet app for cross-border payments and milestone escrows. It has a small dashboard where you can connect a Stellar address, ask an agent to quote FX or prepare a payment/escrow action, then review and sign the transaction yourself.
 
 ## What it uses
 
-- **Stellar / Soroban** — wallet balances and unsigned payment transactions (`@stellar/stellar-sdk`)
+Stellar / Soroban** — wallet balances and unsigned payment transactions (`@stellar/stellar-sdk`)
 - **Reflector** — on-chain FX/price quotes (`src/lib/reflector.ts`)
 - **Trustless Work** — escrow create/release flow (`src/lib/trustless.ts`)
 - **Passkey Kit** — smart-wallet signing scaffold (`src/lib/passkey-wallet.ts`, `passkey-kit`)
