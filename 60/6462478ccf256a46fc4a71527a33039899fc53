@@ -1,0 +1,41 @@
+src/lib/trustless.ts
+  s_c9266b71ff3686::t_7931212763692e 47,51,54-55
+  s_c9266b71ff3686::t_30d863f01d37f5 142
+.github/workflows/deploy-vercel.yml
+  s_c9266b71ff3686::t_7d8192cb9b6274 11
+src/components/custom/blocks/in-view.ts
+  s_c9266b71ff3686::t_b47f57915e3c81 11-13,16-17,29
+src/lib/reflector.ts
+  s_c9266b71ff3686::t_ecff7c68eec35c 124,129-130
+eslint.config.mjs
+  s_c9266b71ff3686::t_75562dcd0cc6cc 15-16
+src/app/dashboard/page.tsx
+  s_c9266b71ff3686::t_7ef48f6ae80ae4 265
+  s_c9266b71ff3686::t_6f0c57f23a9efa 275
+  s_c9266b71ff3686::t_85b39b5a2e9c64 69-76,87-90,93-97
+src/lib/passkey-wallet.ts
+  s_c9266b71ff3686::t_d42148f82f43ed 26-42,54-64,79,95,98-99
+src/lib/stellar.ts
+  s_c9266b71ff3686::t_2625bccd79c53f 25-31,34,36,52-54
+src/components/custom/blocks/AnimatedNumberBlock.tsx
+  s_c9266b71ff3686::t_3e4dd744909d47 110,112
+  s_c9266b71ff3686::t_47c634e28533e1 5
+src/app/api/wallet/route.ts
+  s_c9266b71ff3686::t_4991a0df77d555 17-19
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "606462478ccf256a46fc4a71527a33039899fc53",
+  "prompts": {},
+  "sessions": {
+    "s_c9266b71ff3686": {
+      "agent_id": {
+        "tool": "opencode",
+        "id": "ses_da0f29e49ffe1q5H84K46wLrCE",
+        "model": "big-pickle"
+      },
+      "human_author": "pritamscodee <codewithpritam29@gmail.com>"
+    }
+  }
+}
