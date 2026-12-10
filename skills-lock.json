@@ -1,0 +1,12 @@
+{
+  "skills": {
+    "gpt-taste": {
+      "commit": "5e08c9383dc4ad7fc0df70e1ac8cfa09ec356305",
+      "computedHash": "532c767fffe91de438843b7b6c6e149be41de4a2cbb5b076956c7418f9401a42",
+      "skillPath": "skills/gpt-tasteskill/SKILL.md",
+      "source": "Leonxlnx/taste-skill-classics",
+      "sourceType": "github"
+    }
+  },
+  "version": 2
+}

@@ -1,0 +1,107 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+model User {
+  id            String         @id @default(cuid())
+  clerkId       String         @unique
+  email         String?
+  name          String?
+  stellarAddress String?
+  smartWalletId String?
+  createdAt     DateTime       @default(now())
+  updatedAt     DateTime       @updatedAt
+  wallets       Wallet[]
+  transfers     Transfer[]
+  escrows       Escrow[]
+  conversations Conversation[]
+}
+
+model Wallet {
+  id             String   @id @default(cuid())
+  userId         String
+  user           User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  address        String   @unique
+  type           String   @default("passkey-smart") // passkey-smart | freighter | manual
+  label          String?
+  isDefault      Boolean  @default(false)
+  passkeyKeyId   String?
+  network        String   @default("testnet")
+  createdAt      DateTime @default(now())
+  updatedAt      DateTime @updatedAt
+
+  @@index([userId])
+}
+
+model Transfer {
+  id            String   @id @default(cuid())
+  userId        String
+  user          User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  fromAddress   String
+  toAddress     String
+  amount        String
+  asset         String   @default("XLM")
+  memo          String?
+  txHash        String?
+  status        String   @default("pending") // pending | submitted | confirmed | failed
+  fxRate        String?
+  fxSource      String?  @default("reflector")
+  createdAt     DateTime @default(now())
+  updatedAt     DateTime @updatedAt
+
+  @@index([userId])
+  @@index([txHash])
+}
+
+model Escrow {
+  id              String   @id @default(cuid())
+  userId          String
+  user            User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  contractId      String?
+  externalEscrowId String?
+  type            String   @default("single-release") // single-release | multi-release
+  asset           String   @default("USDC")
+  amount          String
+  payerAddress    String
+  payeeAddress    String
+  title           String
+  description     String?
+  status          String   @default("draft") // draft | created | funded | released | disputed | cancelled
+  milestonesJson  Json?
+  txHash          String?
+  createdAt       DateTime @default(now())
+  updatedAt       DateTime @updatedAt
+
+  @@index([userId])
+  @@index([contractId])
+}
+
+model Conversation {
+  id        String    @id @default(cuid())
+  userId    String
+  user      User      @relation(fields: [userId], references: [id], onDelete: Cascade)
+  title     String?
+  createdAt DateTime  @default(now())
+  updatedAt DateTime  @updatedAt
+  messages  Message[]
+
+  @@index([userId])
+}
+
+model Message {
+  id             String       @id @default(cuid())
+  conversationId String
+  conversation   Conversation @relation(fields: [conversationId], references: [id], onDelete: Cascade)
+  role           String       // user | assistant | system | tool
+  content        String
+  toolName       String?
+  toolResultJson Json?
+  createdAt      DateTime     @default(now())
+
+  @@index([conversationId])
+}
