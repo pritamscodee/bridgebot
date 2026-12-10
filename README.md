@@ -10,6 +10,12 @@ BridgeBot is a Stellar testnet app for cross-border payments and milestone escro
 
 ## What it uses
 
+
+https://github.com/user-attachments/assets/d2ea9b7b-11b5-4619-8b21-83c481342573
+
+
+
+
 Stellar / Soroban** — wallet balances and unsigned payment transactions (`@stellar/stellar-sdk`)
 - **Reflector** — on-chain FX/price quotes (`src/lib/reflector.ts`)
 - **Trustless Work** — escrow create/release flow (`src/lib/trustless.ts`)
@@ -66,7 +72,7 @@ prisma/schema.prisma        Database schema
 ```
 
 ## Notes
-
+demo on youtube : https://youtu.be/GY8CS-1Aqc4
 - The agent prepares unsigned transactions. It does not sign or submit payments for you.
 - The app is configured for Stellar testnet by default.
 - Escrow and oracle calls depend on the corresponding env/config values being set.
