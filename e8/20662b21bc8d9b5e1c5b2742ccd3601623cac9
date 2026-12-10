@@ -1,0 +1,24 @@
+README.md
+  s_c9266b71ff3686::t_447d950b383b45 62-65
+.github/workflows/deploy-vercel.yml
+  s_c9266b71ff3686::t_aab4800b5f444d 1-46
+.github/workflows/ci.yml
+  s_c9266b71ff3686::t_5b497a09424c91 1-19,24-28,31-59
+  s_c9266b71ff3686::t_3ecff2f8099495 20-23,29-30
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "e820662b21bc8d9b5e1c5b2742ccd3601623cac9",
+  "prompts": {},
+  "sessions": {
+    "s_c9266b71ff3686": {
+      "agent_id": {
+        "tool": "opencode",
+        "id": "ses_da0f29e49ffe1q5H84K46wLrCE",
+        "model": "big-pickle"
+      },
+      "human_author": "pritamscodee <codewithpritam29@gmail.com>"
+    }
+  }
+}
